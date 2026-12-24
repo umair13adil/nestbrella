@@ -37,13 +37,13 @@ Nestbrella is at an early stage and is **not ready to rely on in an emergency**.
 | Part | Folder | State |
 | --- | --- | --- |
 | Shared rules for readiness, sharing and circles | [`packages`](packages) | Working and tested |
-| Web app | [`apps/web`](apps/web) | Being built, with sample data |
+| Web app | [`apps/web`](apps/web) | Live, with sample data |
 | iOS app | [`apps/ios`](apps/ios) | Being built |
 | Circle server (relay), hosted or run by you | [`apps/relay-worker`](apps/relay-worker), [`apps/relay-docker`](apps/relay-docker) | Being built |
 | Rates, tasks and common products | [`content`](content) | Drafts, not yet reviewed by an expert |
 | Encryption of private data and circle messages | | Not built yet |
 
-The web app will be published at <https://umair13adil.github.io/nestbrella/>.
+Try the web app at <https://umair13adil.github.io/nestbrella/>.
 
 Real circles will not open until encryption is built and someone independent has reviewed it. Nestbrella is a planning aid, not an emergency service. In an emergency, call your local emergency number.
 
@@ -86,7 +86,7 @@ cd nestbrella
 npm ci
 npm test            # the shared rules
 npm run typecheck
-npm run dev         # the web app, once its code is in apps/web
+npm run dev         # the web app, on http://localhost:5173/nestbrella/
 ```
 
 | Package | What it does |
