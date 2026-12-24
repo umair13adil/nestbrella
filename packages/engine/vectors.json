@@ -1,0 +1,20 @@
+{
+  "about": "Expected results for the readiness rules with content/rule-packs/generic-metric.json. Any implementation, in any language, must match these.",
+  "cover": [
+    { "name": "worked example from the blueprint", "need": "water", "people": 4, "targetDays": 3, "today": "2026-12-24", "items": [{ "qty": 1, "each": 19 }], "days": 1.25, "shown": 1.25, "gap": 26.6 },
+    { "name": "expired stock counts as zero", "need": "water", "people": 2, "targetDays": 3, "today": "2026-12-24", "items": [{ "qty": 2, "each": 3.8, "expires": "2026-12-23" }, { "qty": 2, "each": 3.8, "expires": "2026-12-24" }], "days": 1, "shown": 1, "gap": 15.2 },
+    { "name": "cover is rounded down", "need": "food", "people": 1, "targetDays": 3, "today": "2026-12-24", "items": [{ "qty": 1, "each": 6290 }], "days": 2.9952380952, "shown": 2.95, "gap": 10 },
+    { "name": "phone power is per household", "need": "power", "people": 4, "targetDays": 3, "today": "2026-12-24", "items": [{ "qty": 2, "each": 22.5 }], "days": 3, "shown": 3, "gap": 0 }
+  ],
+  "labelDates": [
+    { "text": "03/04/27", "dates": ["2027-04-03", "2027-03-04"] },
+    { "text": "25/12/2027", "dates": ["2027-12-25"] },
+    { "text": "04/04/27", "dates": ["2027-04-04"] },
+    { "text": "2028-01-31", "dates": ["2028-01-31"] },
+    { "text": "JUN 2028", "dates": ["2028-06-30"] },
+    { "text": "12 Feb 28", "dates": ["2028-02-12"] },
+    { "text": "02/2028", "dates": ["2028-02-29"] },
+    { "text": "31/02/2027", "dates": [] },
+    { "text": "best before", "dates": [] }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "about": "Approximate values for common foods and gear, used by quick add and by rough answers. Energy values are rounded estimates; the packet is always right. Barcodes starting with 200 are made-up samples from the range reserved for in-store use, so they never match a real product.",
+  "items": [
+    { "id": "water", "name": "Drinking water", "words": ["water"], "need": "water", "unit": "L", "perLitre": 1, "each": 5 },
+    { "id": "rice", "name": "Rice", "words": ["rice"], "need": "food", "unit": "kcal", "perKg": 3500, "each": 3500 },
+    { "id": "lentils", "name": "Lentils", "words": ["lentil", "lentils", "daal", "dal"], "need": "food", "unit": "kcal", "perKg": 3500, "each": 3500 },
+    { "id": "oats", "name": "Oats", "words": ["oats", "oatmeal", "porridge"], "need": "food", "unit": "kcal", "perKg": 3700, "each": 3700 },
+    { "id": "flour", "name": "Flour", "words": ["flour", "atta"], "need": "food", "unit": "kcal", "perKg": 3500, "each": 3500 },
+    { "id": "pasta", "name": "Pasta", "words": ["pasta", "noodles", "spaghetti"], "need": "food", "unit": "kcal", "perKg": 3500, "each": 1750 },
+    { "id": "beans", "name": "Tinned beans", "words": ["beans", "chickpeas"], "need": "food", "unit": "kcal", "perKg": 850, "each": 340 },
+    { "id": "fish", "name": "Tinned fish", "words": ["tuna", "sardines", "fish"], "need": "food", "unit": "kcal", "perKg": 1200, "each": 170 },
+    { "id": "milk-powder", "name": "Milk powder", "words": ["milk powder"], "need": "food", "unit": "kcal", "perKg": 5000, "each": 5000 },
+    { "id": "biscuits", "name": "Biscuits", "words": ["biscuits", "crackers", "cookies"], "need": "food", "unit": "kcal", "perKg": 4500, "each": 900 },
+    { "id": "power-bank", "name": "Power bank, 10,000 mAh", "words": ["power bank", "power banks", "powerbank"], "need": "power", "unit": "Wh", "each": 22.5 },
+    { "id": "torch", "name": "Torch", "words": ["torch", "torches", "flashlight", "lantern"], "need": "comms", "unit": "count", "each": 1, "tag": "light" },
+    { "id": "batteries", "name": "Batteries", "words": ["battery", "batteries"], "need": "comms", "unit": "count", "each": 1 },
+    { "id": "radio", "name": "Battery radio", "words": ["radio"], "need": "comms", "unit": "count", "each": 1 },
+    { "id": "first-aid", "name": "First aid kit", "words": ["first aid", "bandages", "plasters"], "need": "medical", "unit": "count", "each": 1 },
+    { "id": "soap", "name": "Soap", "words": ["soap", "sanitiser", "sanitizer"], "need": "sanitation", "unit": "count", "each": 1 }
+  ],
+  "samples": [
+    { "barcode": "2000000000015", "name": "Tinned beans, 400 g", "need": "food", "unit": "kcal", "each": 340, "label": "JUN 2028" },
+    { "barcode": "2000000000022", "name": "Milk powder, 1 kg", "need": "food", "unit": "kcal", "each": 5000, "label": "03/04/27" },
+    { "barcode": "2000000000039", "name": "Bottled water, 1.5 L", "need": "water", "unit": "L", "each": 1.5, "label": "2028-01-31" }
+  ]
+}

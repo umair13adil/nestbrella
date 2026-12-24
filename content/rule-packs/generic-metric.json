@@ -1,0 +1,36 @@
+{
+  "id": "generic-metric@1",
+  "name": "General guidance, metric",
+  "reviewed": false,
+  "checkedOn": "2026-12-24",
+  "targetDays": 3,
+  "weekMinutes": 15,
+  "maxTasksPerWeek": 3,
+  "expiringWithinDays": 30,
+  "refillWaterAfterMonths": 6,
+  "rates": [
+    {
+      "need": "water", "unit": "L", "amount": 3.8, "per": "person",
+      "source": { "title": "CDC: How to create an emergency water supply", "url": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html", "says": "At least 1 US gallon (3.8 L) per person per day, for 3 days. Two weeks if possible." }
+    },
+    {
+      "need": "food", "unit": "kcal", "amount": 2100, "per": "person",
+      "source": { "title": "Food Security Cluster handbook, citing Sphere", "url": "https://handbook.fscluster.org/docs/561-food-assistance", "says": "2,100 kcal per person per day, as a planning figure." }
+    },
+    {
+      "need": "power", "unit": "Wh", "amount": 15, "per": "household",
+      "source": { "title": "Nestbrella estimate", "says": "Enough to keep one phone charged for a day. This is our own estimate, not published guidance." }
+    }
+  ],
+  "tasks": [
+    { "id": "emergency-number", "kind": "plan", "check": "emergencyNumber", "tier": 1, "minutes": 2, "cost": 0 },
+    { "id": "water", "kind": "supply", "need": "water", "tier": 1, "minutes": 15, "cost": 0, "step": { "amount": 5, "max": 2 } },
+    { "id": "light", "kind": "plan", "check": "light", "tier": 2, "minutes": 5, "cost": 1 },
+    { "id": "food", "kind": "supply", "need": "food", "tier": 2, "minutes": 15, "cost": 2, "step": { "amount": 2100, "max": 4 } },
+    { "id": "contact", "kind": "plan", "check": "outOfAreaContact", "tier": 2, "minutes": 5, "cost": 0 },
+    { "id": "meeting-point", "kind": "plan", "check": "rallyPoint", "tier": 2, "minutes": 5, "cost": 0 },
+    { "id": "power", "kind": "supply", "need": "power", "tier": 3, "minutes": 10, "cost": 2, "step": { "amount": 22.5, "max": 1 } },
+    { "id": "shutoffs", "kind": "plan", "check": "shutoffs", "tier": 3, "minutes": 10, "cost": 0 },
+    { "id": "print-pack", "kind": "plan", "check": "printedPack", "tier": 3, "minutes": 10, "cost": 0 }
+  ]
+}
