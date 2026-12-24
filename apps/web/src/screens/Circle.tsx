@@ -23,6 +23,7 @@ export function Circle() {
           <p>{t("A circle shows who is OK, who needs water and who can help. It never sees your supplies, medicines or cash.")}</p>
           <p>{t("Real circles aren't open yet. They need encrypted messages between homes, which come next.")}</p>
           <Button onClick={() => setSeen(true)}>{t("Look at a sample circle")}</Button>
+          <a href="#/map">{t("See the world community map")}</a>
         </section>
       </Screen>
     );
@@ -52,6 +53,7 @@ export function Circle() {
           <div className="row links">
             <a href="#/sharing">{t("What your circle sees")}</a>
             <a href="#/around?side=outside">{t("Look around outside")}</a>
+            <a href="#/map">{t("World community map")}</a>
             {role === "lead" && <a href="#/circle/lead">{t("Lead desk")}</a>}
           </div>
         </div>

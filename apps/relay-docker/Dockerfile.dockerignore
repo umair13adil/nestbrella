@@ -1,0 +1,8 @@
+*
+!packages/protocol
+!apps/relay-core
+!apps/relay-docker
+**/node_modules
+**/test
+**/data
+**/.env*

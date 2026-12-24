@@ -1,0 +1,29 @@
+# Needs a .env file next to this one. See README.md.
+services:
+  relay:
+    build:
+      context: ../..
+      dockerfile: apps/relay-docker/Dockerfile
+    restart: unless-stopped
+    environment:
+      CREATE_TOKEN: ${CREATE_TOKEN:?set CREATE_TOKEN in .env}
+      TRUST_PROXY: "true"
+    volumes: [relay-data:/data]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [relay]
+    ports: ["80:80", "443:443"]
+    environment:
+      RELAY_DOMAIN: ${RELAY_DOMAIN:?set RELAY_DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+
+volumes:
+  relay-data:
+  caddy-data:

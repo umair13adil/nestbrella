@@ -13,6 +13,7 @@ import { Settings } from "./screens/Settings";
 import { ItemForm, Supplies } from "./screens/Supplies";
 import { Today } from "./screens/Today";
 import { Setup, Welcome } from "./screens/Welcome";
+import { WorldMap } from "./screens/WorldMap";
 import { UpdateNotice } from "./update";
 
 const TABS: { path: string; label: string; icon: IconName; owns: string[] }[] = [
@@ -26,9 +27,13 @@ export function App() {
   const { vault, toast, storageFailed } = useApp();
   const { parts, query } = useRoute();
   const [page = "", arg, id] = parts;
-  useEffect(() => { scrollTo(0, 0); }, [page, arg, id]);
+  const isMap = page === "map";
+  // On the map, picking an area changes the address but not the place on the page.
+  useEffect(() => { scrollTo(0, 0); }, [page, isMap || arg, isMap || id]);
 
   let view;
+  // Public, so it opens with no home set up.
+  if (isMap) return <><WorldMap area={arg} /><UpdateNotice /></>;
   if (!vault) view = <Welcome />;
   else if (vault.household.people.length === 0) view = <Setup />;
   else if (page === "event") view = <EventMode />;

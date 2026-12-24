@@ -35,6 +35,6 @@ These never leave the device: supplies and amounts, medicines, documents, cash, 
 
 - Encryption of the vault at rest. Until it exists, the web app does not accept IDs, medicines or cash.
 - Signing and encryption of circle events (`sig` and `prev` are empty). Until they exist, circles are simulated on one device.
-- The relays. `RelayEnvelope` in `packages/protocol` is the contract for them: a relay stores padded ciphertext and never sees names, roles or statuses.
+- The connection between the apps and a relay. Both relays exist and store only `RelayEnvelope` from `packages/protocol`: padded ciphertext, never names, roles or statuses. See [relay-protocol.md](relay-protocol.md).
 
 An independent review of the circle protocol is needed before real circles open.
