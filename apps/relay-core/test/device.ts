@@ -16,6 +16,10 @@ export type Key = Awaited<ReturnType<typeof newKey>>;
 export const newCircleId = () => randomBytes(16).toString("base64url");
 export const sealed = (size = 1024) => toBase64(randomBytes(size));
 
+const open = new Set<WebSocket>();
+/** Open connections keep the test process alive when the relay runs elsewhere. */
+export function hangUp() { for (const ws of open) ws.close(); }
+
 export class Device {
   private inbox: RelayMessage[] = [];
   private waiting: (() => void)[] = [];
@@ -23,8 +27,9 @@ export class Device {
   ws: WebSocket;
   constructor(url: string) {
     this.ws = new WebSocket(url);
+    open.add(this.ws);
     this.ws.onmessage = (e) => { this.inbox.push(e.data === "pong" ? { t: "ok", id: "pong" } : JSON.parse(String(e.data))); this.wake(); };
-    this.ws.onclose = (e) => { this.closed = { code: e.code }; this.wake(); };
+    this.ws.onclose = (e) => { open.delete(this.ws); this.closed = { code: e.code }; this.wake(); };
   }
   private wake() { for (const w of this.waiting.splice(0)) w(); }
   private async until<T>(find: () => T | undefined, what: string): Promise<T> {

@@ -1,12 +1,14 @@
 /** What every relay must do, over a real connection. Both relays run this same list. */
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { after, test } from "node:test";
 import { CLOSE, LIMITS, sha256, type ClientMessage } from "../src/index.ts";
-import { connect, Device, newCircleId, newKey, sealed } from "./device.ts";
+import { connect, Device, hangUp, newCircleId, newKey, sealed } from "./device.ts";
 
 export const TEST_TOKEN = "conformance-token";
 
 export function conformance(base: () => string): void {
+  after(hangUp);
+
   async function newCircle() {
     const circleId = newCircleId();
     const leadKey = await newKey();
