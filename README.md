@@ -2,46 +2,111 @@
 
 **Ready at home. Ready together.**
 
-Nestbrella helps a household get ready for ordinary disruptions (power, water and phone cuts, storms, short supply gaps) one small task at a time. It works for a single home first. Neighbours can join a circle later if they want to.
+Nestbrella is a free, open-source app that helps a household get ready for ordinary disruptions, such as power, water and phone cuts, storms and short supply gaps. It starts with one home. Neighbours can join in later, if they want to.
 
-> **Early build.** The web app runs on sample data. Circles are simulated on your device and nothing is sent anywhere. Safety guides are drafts that no expert has reviewed yet. Nestbrella is a planning aid, not an emergency service.
+[Mission](#our-mission) · [Vision](#our-vision) · [Purpose](#why-it-exists) · [Status](#where-the-project-is-today) · [Join in](#come-and-build-it-with-us) · [Build your own version](#build-a-version-for-your-community) · [Licences](#licences)
 
-Try it: <https://umair13adil.github.io/nestbrella/>
+## Our mission
 
-## What makes it different
+Help every household get ready for ordinary disruptions, one small task at a time, and help neighbours look out for each other without giving up their privacy.
 
-- **Days, not scores.** "1.25 of 3 days of water", with the sum and the source one tap away.
-- **Private by default.** No account, no analytics, no requests to other servers. Supplies, contacts and meeting points never enter a circle.
-- **Rules decide.** Every calculation is a plain, tested rule. There is no AI in this build.
-- **Works offline** once it has loaded.
+## Our vision
 
-## Repository
+When the power, water or phones go down, every home has a plan and every street knows who needs help.
 
-| Folder | What it holds | State |
+## Why it exists
+
+Most homes have good intentions and a half-remembered list. Most streets have a group chat that fills with rumours just when people need clear answers. Nestbrella is meant to replace both with something calm and useful:
+
+- **For a household:** see how many days your water, food and power would last, and fix one gap in about 15 minutes a week.
+- **For a street or building:** see who is OK, who needs help and who can offer it, without anyone handing over a list of what they own.
+- **For communities everywhere:** open code and guidance that anyone can check, translate and adapt.
+
+### What we promise
+
+- **Home first.** The app is fully useful to one household. Joining a circle of neighbours is always optional.
+- **Private by design.** No account and no tracking. Supplies, medicines, documents, cash, private contacts and who lives in your home never enter a circle.
+- **Days, not scores.** You see "1.25 of 3 days of water" and how it was worked out, never a doom score.
+- **Rules you can check.** Plain, tested rules do the maths. The app never depends on AI.
+- **Calm.** No fear, no threat feed and no open chat.
+
+## Where the project is today
+
+Nestbrella is at an early stage and is **not ready to rely on in an emergency**.
+
+| Part | Folder | State |
 | --- | --- | --- |
-| `apps/web` | React web app, installable and offline | Working, with sample data |
-| `apps/ios` | iOS app | Being built |
-| `apps/relay-worker` | Encrypted relay for circles (Cloudflare Worker) | Planned |
-| `apps/relay-docker` | The same relay for self-hosting | Planned |
-| `packages/engine` | Readiness rules: days of cover, gaps, weekly tasks, label dates | Working |
-| `packages/vault` | Private data types and storage interface | Types and backup reader; encryption planned |
-| `packages/share` | The only bridge from private data to a circle | Working |
-| `packages/circle` | Circle events, roles and merge rules | Working; signing and encryption planned |
-| `packages/protocol` | What a relay may see and store | Envelope and padding |
-| `content` | Rule packs, guides and common products | Drafts |
+| Shared rules for readiness, sharing and circles | [`packages`](packages) | Working and tested |
+| Web app | [`apps/web`](apps/web) | Being built, with sample data |
+| iOS app | [`apps/ios`](apps/ios) | Being built |
+| Circle server (relay), hosted or run by you | [`apps/relay-worker`](apps/relay-worker), [`apps/relay-docker`](apps/relay-docker) | Being built |
+| Rates, tasks and common products | [`content`](content) | Drafts, not yet reviewed by an expert |
+| Encryption of private data and circle messages | | Not built yet |
 
-Start with [docs/architecture.md](docs/architecture.md) before changing anything that touches private data.
+The web app will be published at <https://umair13adil.github.io/nestbrella/>.
 
-## Develop
+Real circles will not open until encryption is built and someone independent has reviewed it. Nestbrella is a planning aid, not an emergency service. In an emergency, call your local emergency number.
 
-Needs Node 22 or newer.
+## Come and build it with us
+
+This is an open invitation. You do not need to write code, and you do not need permission to start.
+
+| If you are | You could |
+| --- | --- |
+| A neighbour or community organiser | Tell us what goes wrong on your street during an outage, and what would have helped |
+| A translator | Offer a language, or check that safety wording is clear to a native speaker |
+| A preparedness, health or emergency professional | Review our rates and tasks, and point us to better sources |
+| A designer or accessibility tester | Tell us what is hard to read, reach or understand |
+| A developer | Fix a bug, add a test, or improve the web app, iOS app or relay |
+| A security or privacy specialist | Challenge the [architecture](docs/architecture.md) before real circles open |
+
+**[Open an issue](https://github.com/umair13adil/nestbrella/issues/new)** to say hello, share an idea or offer help. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to make a change.
+
+## Build a version for your community
+
+A coastal town, a mountain village and a city tower block need different things. You are welcome to copy Nestbrella and make it yours, whether you are a neighbourhood group, a charity, a school or a city.
+
+1. **[Fork the repository](https://github.com/umair13adil/nestbrella/fork).**
+2. **Adapt the guidance.** Copy [`generic-metric.json`](content/rule-packs/generic-metric.json) and set the daily rates, target days and tasks that suit your area. Give a source for each rate, and keep `"reviewed": false` until a qualified person has checked it.
+3. **Adapt the products.** Add local foods and their names to [`common.json`](content/products/common.json).
+4. **Give it your own name and logo,** so people know who runs the version they are using.
+5. **Tell us about it.** Open an issue with a link. If your change would help others, send it back as a pull request.
+
+Running your own circle server will be possible once the relay is ready.
+
+Whatever you change, please keep the privacy promise: a household's private lists stay on its own device. The [architecture guide](docs/architecture.md) shows where that line is drawn in the code.
+
+## For developers
+
+You need Node 22 or newer.
 
 ```sh
+git clone https://github.com/umair13adil/nestbrella.git
+cd nestbrella
 npm ci
-npm run dev     # web app on http://localhost:5173/nestbrella/
-npm run check   # types, tests and production build
+npm test            # the shared rules
+npm run typecheck
+npm run dev         # the web app, once its code is in apps/web
 ```
 
-## Licence
+| Package | What it does |
+| --- | --- |
+| [`engine`](packages/engine) | Works out days of cover, gaps and weekly tasks |
+| [`vault`](packages/vault) | Defines private data and how it is stored |
+| [`share`](packages/share) | The only bridge from private data to a circle |
+| [`circle`](packages/circle) | Circle events, roles and merge rules |
+| [`protocol`](packages/protocol) | What a relay may see and store |
 
-Not chosen yet. The proposal is Apache-2.0 for the apps and packages, AGPL-3.0 for the relays, and CC BY 4.0 for guides and rule packs. Until a licence file is added, normal copyright applies.
+Read [docs/architecture.md](docs/architecture.md) before changing anything that touches private data.
+
+## Licences
+
+You may use, change and share Nestbrella, including for your own community version, under these licences:
+
+| Part | Licence | In short |
+| --- | --- | --- |
+| Apps, shared packages and everything not listed below | [Apache-2.0](LICENSE) | Use and adapt it freely, and keep the notices |
+| Relay server: `apps/relay-worker` and `apps/relay-docker` | [AGPL-3.0](apps/relay-worker/LICENSE) | If you run a changed server for others, share its code with them |
+| Guides, rule packs and product data: `content` | [CC BY 4.0](content/LICENSE) | Translate, print and adapt it, with credit |
+
+The short descriptions are only a guide. The licence files are what count.
