@@ -17,6 +17,7 @@ export function Welcome() {
       <Button kind="lamp" onClick={() => { app.startOwn(); go("/setup"); }}>{t("Set up my home")}</Button>
       <Button kind="outline" onClick={() => { app.startSample(); go("/"); }}>{t("Look around with sample data")}</Button>
       <p>{t("No account. What you enter stays in this browser and is never sent anywhere.")}</p>
+      <a href="#/map">{t("See the world community map")}</a>
     </div>
   );
 }

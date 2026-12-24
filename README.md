@@ -43,7 +43,7 @@ Nestbrella is at an early stage and is **not ready to rely on in an emergency**.
 | Rates, tasks and common products | [`content`](content) | Drafts, not yet reviewed by an expert |
 | Encryption of private data and circle messages | | Not built yet |
 
-Try the web app at <https://umair13adil.github.io/nestbrella/>.
+Try the web app at <https://umair13adil.github.io/nestbrella/>. The public community map, with example areas, is at <https://umair13adil.github.io/nestbrella/#/map>.
 
 Real circles will not open until encryption is built and someone independent has reviewed it. Nestbrella is a planning aid, not an emergency service. In an emergency, call your local emergency number.
 
