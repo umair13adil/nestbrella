@@ -39,7 +39,7 @@ Nestbrella is at an early stage and is **not ready to rely on in an emergency**.
 | Shared rules for readiness, sharing and circles | [`packages`](packages) | Working and tested |
 | Web app | [`apps/web`](apps/web) | Live, with sample data |
 | iOS app | [`apps/ios`](apps/ios) | Being built |
-| Circle server (relay), hosted or run by you | [`apps/relay-worker`](apps/relay-worker), [`apps/relay-docker`](apps/relay-docker) | Being built |
+| Circle server (relay), hosted or run by you | [`apps/relay-worker`](apps/relay-worker), [`apps/relay-docker`](apps/relay-docker) | Built and tested. No app connects to it yet |
 | Rates, tasks and common products | [`content`](content) | Drafts, not yet reviewed by an expert |
 | Encryption of private data and circle messages | | Not built yet |
 
@@ -72,7 +72,7 @@ A coastal town, a mountain village and a city tower block need different things.
 4. **Give it your own name and logo,** so people know who runs the version they are using.
 5. **Tell us about it.** Open an issue with a link. If your change would help others, send it back as a pull request.
 
-Running your own circle server will be possible once the relay is ready.
+You can already [run your own circle server](apps/relay-docker) to try it, but no app connects to one yet.
 
 Whatever you change, please keep the privacy promise: a household's private lists stay on its own device. The [architecture guide](docs/architecture.md) shows where that line is drawn in the code.
 
@@ -106,7 +106,7 @@ You may use, change and share Nestbrella, including for your own community versi
 | Part | Licence | In short |
 | --- | --- | --- |
 | Apps, shared packages and everything not listed below | [Apache-2.0](LICENSE) | Use and adapt it freely, and keep the notices |
-| Relay server: `apps/relay-worker` and `apps/relay-docker` | [AGPL-3.0](apps/relay-worker/LICENSE) | If you run a changed server for others, share its code with them |
+| Relay server: `apps/relay-core`, `apps/relay-worker` and `apps/relay-docker` | [AGPL-3.0](apps/relay-worker/LICENSE) | If you run a changed server for others, share its code with them |
 | Guides, rule packs and product data: `content` | [CC BY 4.0](content/LICENSE) | Translate, print and adapt it, with credit |
 
 The short descriptions are only a guide. The licence files are what count.

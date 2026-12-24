@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nestbrella-relay",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // The relay must not keep request logs. Leave this off.
+  "observability": { "enabled": false, "logs": { "enabled": false, "invocation_logs": false } },
+  "durable_objects": { "bindings": [{ "name": "CIRCLES", "class_name": "CircleObject" }] },
+  "exports": { "CircleObject": { "type": "durable-object", "storage": "sqlite" } },
+  // New connections per IP address and minute. Cloudflare counts them in memory; the relay stores no address.
+  // The limit is high because a whole building can share one address.
+  "ratelimits": [{ "name": "CONNECTS", "namespace_id": "7401", "simple": { "limit": 300, "period": 60 } }],
+  "vars": {
+    // "true" lets anyone create a circle here. Otherwise set a token: npx wrangler secret put CREATE_TOKEN
+    "OPEN_CREATION": "false"
+  }
+}

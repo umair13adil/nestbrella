@@ -1,0 +1,10 @@
+{
+	# No request logs. Caddy's own errors about certificates still show.
+	log {
+		exclude http.log http.handlers
+	}
+}
+
+{$RELAY_DOMAIN} {
+	reverse_proxy relay:8787
+}
