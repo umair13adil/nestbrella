@@ -61,9 +61,9 @@ struct EventView: View {
         }
         .foregroundStyle(.white).tint(.white)
         .background(Color.eventBack)
-        .environment(\.colorScheme, .dark)
+        .preferredColorScheme(.dark)
         .transaction { $0.animation = nil }
-        .sheet(item: $telling) { StatusView(status: $0.status).environment(\.colorScheme, .light).foregroundStyle(Color.night).tint(.night) }
+        .sheet(item: $telling) { StatusView(status: $0.status).preferredColorScheme(.light).foregroundStyle(Color.night).tint(.night) }
     }
 
     private var circle: some View {

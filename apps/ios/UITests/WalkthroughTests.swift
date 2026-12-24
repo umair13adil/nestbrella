@@ -1,3 +1,4 @@
+import CoreLocation
 import XCTest
 
 /// Walks through the main screens the way a new user would, and keeps a picture of each.
@@ -97,6 +98,7 @@ final class WalkthroughTests: XCTestCase {
         sees("Never sent")
         picture("13 Sharing")
 
+        XCUIDevice.shared.location = XCUILocation(location: CLLocation(latitude: 10, longitude: 10))
         app.tabBars.buttons["Supplies"].tap()
         tap("Look around")
         app.tap() // lets the permission monitor answer
@@ -104,7 +106,8 @@ final class WalkthroughTests: XCTestCase {
         picture("14 Look around")
         tap("Outside")
         app.tap()
-        _ = app.staticTexts["Stand still while you look"].waitForExistence(timeout: 15)
+        sees("Stand still while you look")
+        sees(", about ")
         picture("15 Outside")
         tap("Close")
 
@@ -112,5 +115,22 @@ final class WalkthroughTests: XCTestCase {
         tap("Something is happening now")
         sees("Call emergency number")
         picture("16 Event")
+    }
+
+    /// Two screens that a sheet or long text could break.
+    func testPlanListAndLargeText() {
+        app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"]
+        app.launch()
+        tap("Look at a sample home first")
+        picture("17 Large text today")
+        app.tabBars.buttons["Plan"].tap()
+        sees("Emergency number")
+        picture("18 Large text plan")
+        // Home and back with a sheet open: the shield must go away again.
+        tap("Add a contact")
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        sees("Lives out of town")
+        app.buttons["Cancel"].firstMatch.tap()
     }
 }

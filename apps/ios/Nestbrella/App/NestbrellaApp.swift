@@ -14,6 +14,8 @@ struct NestbrellaApp: App {
 struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.scenePhase) private var scene
+    @State private var shield = Shield()
+    @State private var wasAway = true
 
     var body: some View {
         ZStack {
@@ -23,18 +25,22 @@ struct RootView: View {
             case .ready: MainTabs()
             case .unreadable: UnreadableView()
             }
-            if model.lock.isLocked { LockView() }
-            // Keeps private lists out of the app switcher picture.
-            if scene != .active { PrivacyCover() }
+            // Covers the first frame, before the shield window exists.
+            if model.lock.isLocked { Color.night.ignoresSafeArea() }
         }
         .tint(.night)
         .foregroundStyle(Color.night)
         .preferredColorScheme(.light)
         .onAppear { model.start() }
-        .onChange(of: scene) { _, now in
-            if now == .active { model.refresh() }
-            if now == .background { model.lock.lockIfEnabled() }
+        .onChange(of: scene, initial: true) { _, now in
+            if now == .background { wasAway = true; model.lock.lockIfEnabled() }
+            shield.update(model, active: now == .active)
+            guard now == .active else { return }
+            model.refresh()
+            // Only after being away, because the Face ID prompt itself makes the app inactive.
+            if wasAway { wasAway = false; Task { await model.lock.unlock() } }
         }
+        .onChange(of: model.lock.isLocked) { shield.update(model, active: scene == .active) }
         .alert("That could not be saved", isPresented: Bindable(model).saveFailed) {
             Button("Try again") { model.save() }
             Button("Not now", role: .cancel) {}
@@ -54,6 +60,27 @@ struct MainTabs: View {
             PlanView().tabItem { Label("Plan", systemImage: "doc.text") }.tag(AppModel.Tab.plan)
             CircleTab().tabItem { Label("Circle", systemImage: "circle.hexagongrid") }.tag(AppModel.Tab.circle)
         }
+    }
+}
+
+/// Hides private lists while the app is locked or in the app switcher.
+/// It has its own window, because sheets and full-screen views sit above the main one.
+@MainActor
+private final class Shield {
+    private var window: UIWindow?
+
+    func update(_ model: AppModel, active: Bool) {
+        let locked = model.lock.isLocked
+        guard locked || !active else { window?.isHidden = true; window = nil; return }
+        if window == nil {
+            guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else { return }
+            scene.windows.forEach { $0.endEditing(true) }
+            window = UIWindow(windowScene: scene)
+            window?.windowLevel = .alert + 1
+        }
+        let cover = locked ? AnyView(LockView().environment(model)) : AnyView(PrivacyCover())
+        window?.rootViewController = UIHostingController(rootView: cover)
+        window?.isHidden = false
     }
 }
 
@@ -77,7 +104,6 @@ private struct LockView: View {
             }
             .padding(24)
         }
-        .task { await model.lock.unlock() }
     }
 }
 

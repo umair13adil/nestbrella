@@ -147,12 +147,16 @@ struct Row<Trailing: View>: View {
     var detail: String?
     var strongDetail = false
     @ViewBuilder var trailing: Trailing
+    @Environment(\.dynamicTypeSize) private var size
     var body: some View {
         VStack(spacing: 0) {
             Rectangle().fill(Color.line).frame(height: 1)
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 12) { words; Spacer(minLength: 8); trailing }
-                VStack(alignment: .leading, spacing: 8) { words; trailing }.frame(maxWidth: .infinity, alignment: .leading)
+            Group {
+                if size.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 8) { words; trailing }.frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    HStack(spacing: 12) { words; Spacer(minLength: 8); trailing.layoutPriority(1) }
+                }
             }
             .padding(.vertical, 13)
             .frame(minHeight: 48)
