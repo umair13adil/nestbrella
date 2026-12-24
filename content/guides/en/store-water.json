@@ -1,0 +1,41 @@
+{
+  "id": "store-water",
+  "title": "Store drinking water",
+  "summary": "How much to keep, and how to keep it clean.",
+  "region": "general",
+  "reviewed": false,
+  "checkedOn": "2026-12-24",
+  "sources": [
+    {
+      "title": "CDC: How to create an emergency water supply",
+      "url": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html"
+    }
+  ],
+  "sections": [
+    {
+      "title": "How much",
+      "points": [
+        "Keep at least 3.8 litres (1 US gallon) for each person for each day.",
+        "Start with 3 days. Work up to 2 weeks if you can.",
+        "Keep more if someone is pregnant or ill, if you have pets, or if you live somewhere hot."
+      ]
+    },
+    {
+      "title": "Clean the container",
+      "points": [
+        "Use a food-grade container with a tight lid. Avoid glass.",
+        "Never use one that has held bleach, pesticides or other chemicals.",
+        "Mix 1 teaspoon of unscented household bleach (5 to 9% sodium hypochlorite) into 1 US quart (about 1 litre) of water.",
+        "Close it, shake it so the mix touches every side, and wait at least 30 seconds.",
+        "Pour it out and let the container air-dry."
+      ]
+    },
+    {
+      "title": "Keep it fresh",
+      "points": [
+        "Store it somewhere cool, about 10 to 21 °C.",
+        "Replace water you filled yourself every 6 months. Nestbrella can remind you."
+      ]
+    }
+  ]
+}

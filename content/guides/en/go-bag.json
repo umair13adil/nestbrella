@@ -1,0 +1,47 @@
+{
+  "id": "go-bag",
+  "title": "Pack a bag to leave with",
+  "summary": "What to take if you need to go quickly.",
+  "region": "general",
+  "reviewed": false,
+  "checkedOn": "2026-12-24",
+  "sources": [
+    {
+      "title": "American Red Cross: Survival kit supplies",
+      "url": "https://redcross.org/get-help/how-to-prepare-for-emergencies/survival-kit-supplies.html"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Food and water",
+      "points": [
+        "Water for 3 days, at 3.8 litres for each person each day, or as much as you can carry.",
+        "Food for 3 days that needs little or no cooking."
+      ]
+    },
+    {
+      "title": "Light, power and news",
+      "points": [
+        "A torch and spare batteries.",
+        "A battery or wind-up radio.",
+        "A phone charger or power bank."
+      ]
+    },
+    {
+      "title": "Health and hygiene",
+      "points": [
+        "A first aid kit.",
+        "A 7-day supply of medicines.",
+        "Soap and other hygiene items."
+      ]
+    },
+    {
+      "title": "Papers and money",
+      "points": [
+        "Copies of important documents.",
+        "Contact numbers on paper.",
+        "Some cash and a local map."
+      ]
+    }
+  ]
+}

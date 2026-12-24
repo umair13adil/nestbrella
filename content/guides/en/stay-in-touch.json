@@ -1,0 +1,37 @@
+{
+  "id": "stay-in-touch",
+  "title": "Stay in touch and meet up",
+  "summary": "One contact, two places, and a message that gets through.",
+  "region": "general",
+  "reviewed": false,
+  "checkedOn": "2026-12-24",
+  "sources": [
+    {
+      "title": "Ready.gov: Make a plan",
+      "url": "https://www.ready.gov/kids/make-a-plan"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Pick one contact",
+      "points": [
+        "Choose someone who lives in another town. They may be easier to reach than people nearby.",
+        "Make sure everyone at home has the number on paper."
+      ]
+    },
+    {
+      "title": "Text first",
+      "points": [
+        "Phone lines get busy. A text often gets through when a call does not."
+      ]
+    },
+    {
+      "title": "Agree where to meet",
+      "points": [
+        "Choose one place near home and one outside your area.",
+        "Check that pets are allowed if you have them.",
+        "Practise the plan together, and update it when things change."
+      ]
+    }
+  ]
+}
