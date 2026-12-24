@@ -47,7 +47,13 @@ export interface InventoryItem {
 }
 
 /** A box with a printed QR label. The label holds only the random markerId. */
-export interface StorageContainer { id: Id; label: string; markerId: Id }
+export interface StorageContainer {
+  id: Id;
+  label: string;
+  markerId: Id;
+  /** Contents stay hidden until the encrypted vault is unlocked. */
+  locked?: boolean;
+}
 export interface Contact { id: Id; name: string; phone: string; outOfArea: boolean }
 export interface PrivateRallyPoint { id: Id; label: string; directions: string }
 export interface Shutoff { kind: "water" | "power" | "gas"; where: string }

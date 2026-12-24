@@ -1,0 +1,38 @@
+{
+  "id": "fridge",
+  "title": "Food in a power cut",
+  "summary": "What is safe in the fridge and freezer, and for how long.",
+  "region": "general",
+  "reviewed": false,
+  "checkedOn": "2026-12-24",
+  "sources": [
+    {
+      "title": "CDC: Keep food safe after a disaster or emergency",
+      "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Keep the doors closed",
+      "points": [
+        "A closed fridge keeps food safe for up to 4 hours.",
+        "A full freezer lasts about 48 hours. A half-full one lasts about 24 hours."
+      ]
+    },
+    {
+      "title": "After 4 hours",
+      "points": [
+        "Move food that spoils to a cooler with ice, at 4 °C (40 °F) or below.",
+        "Throw away meat, fish, eggs, milk, cut fruit and vegetables, and leftovers that have had no cooling for 4 hours."
+      ]
+    },
+    {
+      "title": "When the power is back",
+      "points": [
+        "Food that still has ice crystals, or is at 4 °C or below, can be refrozen or cooked.",
+        "Throw away anything with an odd smell, colour or texture.",
+        "Never taste food to find out if it is safe. If in doubt, throw it out."
+      ]
+    }
+  ]
+}
