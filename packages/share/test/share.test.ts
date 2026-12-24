@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { RulePack } from "@nestbrella/engine";
 import { emptyVault } from "@nestbrella/vault";
-import { confirm, offerDraft, profileDraft, release, ShareError, statusDrafts, toBand } from "../src";
+import { broadcastDraft, confirm, offerDraft, profileDraft, release, ShareError, statusDrafts, toBand } from "../src";
 import rulePack from "../../../content/rule-packs/generic-metric.json";
 
 const place = { by: "point" as const, lat: 1, lon: 2, accuracyM: 10 };
@@ -30,6 +30,11 @@ describe("share gate", () => {
     expect(open!.body).not.toHaveProperty("place");
     expect(sealed).toMatchObject({ audience: "responders", body: { place } });
     expect(() => release({ ...confirm(sealed!, 1), audience: "circle" })).toThrow(/must-be-sealed/);
+  });
+  it("never lets a notice outlive 72 hours or be empty", () => {
+    const d = broadcastDraft("b", { severity: "info", text: " Tanker at 5 ", source: "official", at: 0, lastsMs: 1e12 });
+    expect(d.body).toMatchObject({ text: "Tanker at 5", expiresAt: 72 * 3_600_000 });
+    expect(() => broadcastDraft("b", { severity: "info", text: "  ", source: "official", at: 0 })).toThrow("empty-notice");
   });
   it("turns supplies into a coarse band only", () => {
     const v = emptyVault("p", 3);

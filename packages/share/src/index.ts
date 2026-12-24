@@ -2,7 +2,9 @@
  * The only bridge from the private vault to the circle.
  * Everything that leaves a device is built here, previewed, and confirmed by the user.
  */
-import { LIMITS, type CircleBody, type OfferKind, type Place, type Status } from "@nestbrella/circle";
+import {
+  LIMITS, type BroadcastSource, type CircleBody, type OfferKind, type Place, type Role, type Severity, type Status,
+} from "@nestbrella/circle";
 import { coverFor, type RulePack } from "@nestbrella/engine";
 import type { Household, InventoryItem, IsoDate, Need } from "@nestbrella/vault";
 
@@ -52,6 +54,22 @@ export const profileDraft = (displayName: string, unitLabel?: string) =>
 
 export const offerDraft = (offerId: string, kind: OfferKind, note?: string, active = true) =>
   draft({ t: "offer", offerId, kind, active, note: clean(note, LIMITS.noteChars) }, "circle");
+
+export const claimDraft = (requestId: string, active: boolean) =>
+  draft({ t: "claim", requestId, active }, "circle");
+
+export const memberDraft = (op: "add" | "remove", deviceId: string, householdId: string, role?: Role) =>
+  draft({ t: "member", op, deviceId, householdId, role }, "circle");
+
+export function broadcastDraft(
+  broadcastId: string,
+  n: { severity: Severity; text: string; source: BroadcastSource; at: number; lastsMs?: number },
+): ShareDraft {
+  const text = clean(n.text, LIMITS.broadcastChars);
+  if (!text) throw new ShareError("empty-notice");
+  const expiresAt = n.at + Math.min(n.lastsMs ?? LIMITS.broadcastDefaultMs, LIMITS.broadcastMaxMs);
+  return draft({ t: "broadcast", broadcastId, severity: n.severity, text, source: n.source, at: n.at, expiresAt }, "circle");
+}
 
 /**
  * A medical request goes only to leads and responders. A place on any other request is

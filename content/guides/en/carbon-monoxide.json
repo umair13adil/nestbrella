@@ -1,0 +1,42 @@
+{
+  "id": "carbon-monoxide",
+  "title": "Generators, stoves and fumes",
+  "summary": "Carbon monoxide has no smell. These rules prevent it.",
+  "region": "general",
+  "reviewed": false,
+  "checkedOn": "2026-12-24",
+  "sources": [
+    {
+      "title": "CDC: Carbon monoxide poisoning basics",
+      "url": "https://www.cdc.gov/carbon-monoxide/about/index.html"
+    },
+    {
+      "title": "CDC: Prevent carbon monoxide poisoning",
+      "url": "https://www.cdc.gov/natural-disasters/psa-toolkit/prevent-carbon-monoxide-poisoning.html"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Outside only",
+      "points": [
+        "Never run a generator in a home or garage, even with doors and windows open.",
+        "Keep it more than 6 metres (20 feet) from windows, doors and vents.",
+        "Never burn charcoal or use a gas camp stove indoors."
+      ]
+    },
+    {
+      "title": "Have an alarm",
+      "points": [
+        "Fit a battery-powered carbon monoxide alarm near every place people sleep."
+      ]
+    },
+    {
+      "title": "Know the signs",
+      "points": [
+        "Headache, dizziness, weakness, upset stomach, vomiting, chest pain and confusion.",
+        "It can feel like flu. People who are asleep can die before they notice anything.",
+        "If you suspect it, get everyone into fresh air and call your emergency number."
+      ]
+    }
+  ]
+}
