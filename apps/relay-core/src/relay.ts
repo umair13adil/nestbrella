@@ -5,7 +5,7 @@
 import {
   authText, CLOSE, fromBase64Url, parseClientMessage, readCiphertext, sha256, toBase64, toBase64Url,
   type ClientMessage, type ErrorCode, type JoinRequest, type RelayEnvelope, type RelayMessage, type Standing,
-} from "./wire.ts";
+} from "../../../packages/protocol/src/index.ts";
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;

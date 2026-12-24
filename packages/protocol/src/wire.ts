@@ -2,9 +2,7 @@
  * The messages between a device and a relay. docs/relay-protocol.md explains the flow.
  * Nothing here may carry a name, a role or a status: only keys, counters, times and padded ciphertext.
  */
-import { PADDED_SIZES, type RelayEnvelope } from "../../../packages/protocol/src/index.ts";
-
-export type { RelayEnvelope };
+import { PADDED_SIZES, type RelayEnvelope } from "./envelope.ts";
 
 export type ClientMessage = { id?: string } & (
   | { t: "auth"; key: string; sig: string }

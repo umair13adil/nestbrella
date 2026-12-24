@@ -2,7 +2,7 @@
 
 A relay passes encrypted messages between the devices of one circle, and keeps them for devices that are offline. Losing a relay costs convenience only: every member holds a copy of the circle.
 
-**Status:** both relays implement this. No app uses it yet. It needs an independent review before real circles open.
+**Status:** both relays implement this. The message types and the signing text are in [`packages/protocol`](../packages/protocol/src/wire.ts). No app uses it yet. It needs an independent review before real circles open.
 
 ## What a relay can see
 
