@@ -1,0 +1,36 @@
+name: iOS app
+
+on:
+  push:
+    branches: [main]
+    paths: &paths ["apps/ios/**", "content/**", "packages/engine/vectors.json", ".github/workflows/ios.yml"]
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the core
+        run: swift test --package-path apps/ios/Core
+      - name: Build the app and walk through it
+        run: |
+          phone=$(xcrun simctl list devices available --json | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid')
+          xcodebuild test -project apps/ios/Nestbrella.xcodeproj -scheme Nestbrella \
+            -destination "id=$phone" -resultBundlePath "$RUNNER_TEMP/walk.xcresult" -quiet
+      - name: Collect the screenshots
+        if: always()
+        run: xcrun xcresulttool export attachments --path "$RUNNER_TEMP/walk.xcresult" --output-path "$RUNNER_TEMP/screens"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screens, path: "${{ runner.temp }}/screens" }
